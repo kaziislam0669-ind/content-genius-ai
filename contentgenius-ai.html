@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentGenius AI — Create Content That Converts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & ROOT ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #07080f;
+  --bg2: #0d0f1c;
+  --bg3: #111326;
+  --surface: #161929;
+  --surface2: #1e2237;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --teal: #00e5c3;
+  --teal2: #00bfa5;
+  --violet: #7c5cfc;
+  --violet2: #5b3fe0;
+  --pink: #ff5fa0;
+  --gold: #f5c842;
+  --text: #e8eaf6;
+  --muted: #8892b0;
+  --muted2: #5a6380;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.5);
+  --glow-teal: 0 0 40px rgba(0,229,195,0.15);
+  --glow-violet: 0 0 40px rgba(124,92,252,0.2);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+img { max-width: 100%; }
+ul { list-style: none; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--violet2); border-radius: 4px; }
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 150px;
+  opacity: 0.4;
+}
+
+/* ─── GRADIENT ORBS ─── */
+.orb {
+  position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+.orb-1 { width: 600px; height: 600px; background: rgba(124,92,252,0.12); top: -200px; left: -200px; }
+.orb-2 { width: 500px; height: 500px; background: rgba(0,229,195,0.08); bottom: -150px; right: -150px; animation-delay: -4s; }
+.orb-3 { width: 400px; height: 400px; background: rgba(255,95,160,0.07); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -8s; }
+@keyframes orbFloat { from { transform: scale(1) translate(0,0); } to { transform: scale(1.15) translate(30px, -30px); } }
+.orb-3 { animation: orbFloat3 14s ease-in-out infinite alternate; }
+@keyframes orbFloat3 { from { transform: translate(-50%,-50%) scale(1); } to { transform: translate(-55%,-45%) scale(1.1); } }
+
+/* ─── UTILITY ─── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.gradient-text {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--violet) 60%, var(--pink) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(124,92,252,0.15); border: 1px solid rgba(124,92,252,0.3);
+  color: var(--violet); font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+  padding: 5px 14px; border-radius: 100px;
+}
+.badge-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.8); } }
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--violet) 100%);
+  color: #fff; font-weight: 600; font-size: 15px;
+  padding: 14px 32px; border-radius: 100px;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+  box-shadow: 0 4px 30px rgba(0,229,195,0.25), 0 0 0 1px rgba(255,255,255,0.05);
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,229,195,0.35), 0 0 0 1px rgba(255,255,255,0.1); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--border2);
+  color: var(--text); font-weight: 500; font-size: 15px;
+  padding: 13px 28px; border-radius: 100px;
+  transition: all 0.25s ease;
+}
+.btn-ghost:hover { background: var(--surface); border-color: var(--teal); color: var(--teal); }
+
+.btn-sm { padding: 9px 20px; font-size: 13px; }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 24px;
+  transition: all 0.3s ease;
+}
+.navbar.scrolled {
+  background: rgba(7,8,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+}
+.logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal), var(--violet));
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  box-shadow: 0 0 20px rgba(0,229,195,0.3);
+}
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-links a { font-size: 14px; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-login { font-size: 14px; font-weight: 500; color: var(--muted); padding: 8px 16px; border-radius: 8px; transition: color 0.2s; }
+.nav-login:hover { color: var(--text); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 8px; }
+.hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; display: block; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 120px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-tag { margin-bottom: 24px; }
+.hero h1 { font-size: clamp(42px, 5.5vw, 72px); font-weight: 800; margin-bottom: 24px; letter-spacing: -0.02em; }
+.hero-sub { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 40px; line-height: 1.7; font-weight: 300; }
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-trust { margin-top: 48px; }
+.hero-trust-text { font-size: 13px; color: var(--muted2); margin-bottom: 12px; }
+.hero-avatars { display: flex; align-items: center; gap: 0; }
+.hero-avatars .av {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg);
+  background: linear-gradient(135deg, var(--violet), var(--pink));
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+  margin-left: -8px; transition: transform 0.2s;
+}
+.hero-avatars .av:first-child { margin-left: 0; }
+.hero-avatars .av:hover { transform: translateY(-3px); z-index: 1; }
+.av-1 { background: linear-gradient(135deg, #7c5cfc, #ff5fa0); }
+.av-2 { background: linear-gradient(135deg, #00e5c3, #7c5cfc); }
+.av-3 { background: linear-gradient(135deg, #f5c842, #ff5fa0); }
+.av-4 { background: linear-gradient(135deg, #00e5c3, #f5c842); }
+.av-5 { background: linear-gradient(135deg, #ff5fa0, #7c5cfc); }
+.trust-info { margin-left: 14px; }
+.trust-stars { color: var(--gold); font-size: 15px; letter-spacing: 1px; }
+.trust-count { font-size: 13px; color: var(--muted); }
+
+/* ─── HERO VISUAL ─── */
+.hero-visual { position: relative; }
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow), var(--glow-teal);
+  animation: cardFloat 6s ease-in-out infinite alternate;
+}
+@keyframes cardFloat { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.card-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--teal), var(--violet)); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+.card-sub { font-size: 12px; color: var(--muted); }
+.typing-area {
+  background: var(--bg2); border-radius: 12px; padding: 14px 16px;
+  font-size: 13px; color: var(--muted); margin-bottom: 14px;
+  border: 1px solid var(--border); min-height: 60px;
+  position: relative; overflow: hidden;
+}
+.typing-cursor { display: inline-block; width: 2px; height: 14px; background: var(--teal); margin-left: 1px; animation: blink 0.8s step-end infinite; vertical-align: text-bottom; }
+@keyframes blink { 50% { opacity: 0; } }
+.output-area {
+  background: linear-gradient(135deg, rgba(0,229,195,0.06), rgba(124,92,252,0.06));
+  border: 1px solid rgba(0,229,195,0.2); border-radius: 12px; padding: 16px;
+  font-size: 13px; line-height: 1.7; color: var(--text);
+}
+.output-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 8px; font-weight: 600; }
+.platform-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.pill {
+  padding: 5px 12px; border-radius: 100px; font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
+}
+.pill.active { background: rgba(0,229,195,0.15); border-color: var(--teal); color: var(--teal); }
+.pill.inactive { background: var(--bg2); color: var(--muted); border-color: var(--border); }
+.pill:hover { border-color: var(--teal); color: var(--teal); }
+.gen-btn {
+  width: 100%; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600;
+  background: linear-gradient(135deg, var(--teal), var(--violet));
+  color: #fff; margin-top: 14px; transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.gen-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.floating-card {
+  position: absolute; background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 14px; padding: 14px 18px; font-size: 12px;
+  box-shadow: var(--shadow); animation: cardFloat 8s ease-in-out infinite alternate;
+}
+.floating-card-1 { top: -20px; right: -30px; animation-delay: -2s; min-width: 160px; }
+.floating-card-2 { bottom: -20px; left: -30px; animation-delay: -5s; min-width: 140px; }
+.fc-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.fc-value { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; }
+.fc-value.teal { color: var(--teal); }
+.fc-value.violet { color: var(--violet); }
+.fc-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ─── LOGOS BAR ─── */
+.logos-bar {
+  padding: 48px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+.logos-label { text-align: center; font-size: 13px; color: var(--muted2); margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.1em; }
+.logos-scroll { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.brand-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: var(--muted2); opacity: 0.6; transition: opacity 0.3s; }
+.brand-logo:hover { opacity: 1; color: var(--text); }
+
+/* ─── FEATURES ─── */
+.section { padding: 100px 0; position: relative; z-index: 1; }
+.section-header { text-align: center; margin-bottom: 72px; }
+.section-tag { margin-bottom: 18px; }
+.section-title { font-size: clamp(32px, 4vw, 52px); font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
+.section-sub { font-size: 17px; color: var(--muted); max-width: 560px; margin: 0 auto; font-weight: 300; line-height: 1.8; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 32px 28px; position: relative; overflow: hidden;
+  transition: all 0.35s ease; cursor: default;
+}
+.feature-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,229,195,0.04) 0%, rgba(124,92,252,0.04) 100%);
+  opacity: 0; transition: opacity 0.35s;
+}
+.feature-card:hover { transform: translateY(-4px); border-color: var(--border2); box-shadow: var(--glow-teal); }
+.feature-card:hover::before { opacity: 1; }
+.feature-icon-wrap {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+  margin-bottom: 20px; position: relative;
+}
+.fi-teal { background: rgba(0,229,195,0.12); }
+.fi-violet { background: rgba(124,92,252,0.12); }
+.fi-pink { background: rgba(255,95,160,0.12); }
+.fi-gold { background: rgba(245,200,66,0.12); }
+.feature-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.feature-card p { font-size: 14px; color: var(--muted); line-height: 1.75; font-weight: 300; }
+.feature-tag {
+  display: inline-block; margin-top: 16px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 100px;
+}
+.ft-teal { background: rgba(0,229,195,0.1); color: var(--teal); }
+.ft-violet { background: rgba(124,92,252,0.1); color: var(--violet); }
+.ft-pink { background: rgba(255,95,160,0.1); color: var(--pink); }
+.ft-gold { background: rgba(245,200,66,0.1); color: var(--gold); }
+.feature-card-wide { grid-column: span 2; }
+.feature-card-wide .feature-inner { display: flex; gap: 32px; align-items: flex-start; }
+.feature-card-wide .feature-inner .feature-text { flex: 1; }
+.feature-card-wide .feature-preview {
+  flex: 1; background: var(--bg2); border-radius: 12px; padding: 16px;
+  border: 1px solid var(--border); font-size: 12px;
+}
+
+/* ─── HOW IT WORKS ─── */
+.how-section { padding: 100px 0; position: relative; z-index: 1; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.step-card {
+  text-align: center; padding: 40px 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  position: relative; overflow: hidden; transition: all 0.3s;
+}
+.step-card:hover { border-color: rgba(0,229,195,0.3); transform: translateY(-4px); }
+.step-num {
+  font-family: 'Syne', sans-serif; font-size: 80px; font-weight: 800;
+  color: rgba(255,255,255,0.04); position: absolute; top: 10px; left: 50%;
+  transform: translateX(-50%); line-height: 1; pointer-events: none; letter-spacing: -5px;
+}
+.step-icon { font-size: 40px; margin-bottom: 20px; display: block; position: relative; z-index: 1; }
+.step-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; position: relative; z-index: 1; }
+.step-card p { font-size: 14px; color: var(--muted); line-height: 1.75; position: relative; z-index: 1; }
+.step-connector { display: none; }
+
+/* ─── DEMO SECTION ─── */
+.demo-section { padding: 100px 0; position: relative; z-index: 1; }
+.demo-wrapper {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 24px;
+  overflow: hidden; box-shadow: var(--shadow), var(--glow-violet);
+}
+.demo-top {
+  background: var(--bg2); padding: 16px 24px;
+  display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border);
+}
+.demo-dots { display: flex; gap: 6px; }
+.demo-dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #febc2e; }
+.dot-g { background: #28c840; }
+.demo-url { flex: 1; background: var(--surface); border-radius: 8px; padding: 7px 14px; font-size: 12px; color: var(--muted); }
+.demo-body { display: grid; grid-template-columns: 240px 1fr; min-height: 500px; }
+.demo-sidebar {
+  background: var(--bg2); border-right: 1px solid var(--border);
+  padding: 24px 16px;
+}
+.sidebar-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; padding: 0 8px; }
+.sidebar-logo-icon { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, var(--teal), var(--violet)); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.sidebar-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+.sidebar-section { margin-bottom: 24px; }
+.sidebar-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted2); padding: 0 8px; margin-bottom: 8px; font-weight: 600; }
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 10px; font-size: 13px; color: var(--muted);
+  cursor: pointer; transition: all 0.2s; margin-bottom: 2px;
+}
+.sidebar-item:hover { background: var(--surface); color: var(--text); }
+.sidebar-item.active { background: rgba(0,229,195,0.1); color: var(--teal); }
+.sidebar-item .si-icon { font-size: 15px; }
+.sidebar-badge { margin-left: auto; background: rgba(124,92,252,0.2); color: var(--violet); font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 100px; }
+.demo-main { padding: 32px; background: var(--bg3); }
+.demo-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.demo-header h2 { font-size: 22px; font-weight: 700; }
+.usage-bar-wrap { margin-bottom: 28px; }
+.usage-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.usage-label { color: var(--muted); }
+.usage-count { color: var(--teal); font-weight: 600; }
+.usage-bar { height: 6px; background: var(--surface); border-radius: 100px; overflow: hidden; }
+.usage-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--violet)); border-radius: 100px; width: 60%; }
+.tool-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.tool-tab {
+  padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 500;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.tool-tab.active { background: rgba(0,229,195,0.12); color: var(--teal); border-color: rgba(0,229,195,0.3); }
+.tool-tab:hover { border-color: var(--teal); color: var(--teal); }
+.input-group { margin-bottom: 16px; }
+.input-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.input-field {
+  width: 100%; background: var(--surface); border: 1px solid var(--border2); color: var(--text);
+  border-radius: 10px; padding: 12px 16px; font-size: 14px; font-family: inherit;
+  transition: border-color 0.2s; resize: none;
+}
+.input-field:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,229,195,0.08); }
+.platform-select { display: flex; gap: 8px; }
+.ps-btn { padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.ps-btn.active { border-color: var(--teal); background: rgba(0,229,195,0.1); color: var(--teal); }
+.ps-btn:hover { border-color: var(--teal); }
+.result-card {
+  background: linear-gradient(135deg, rgba(0,229,195,0.06), rgba(124,92,252,0.06));
+  border: 1px solid rgba(0,229,195,0.2); border-radius: 14px; padding: 20px;
+  margin-top: 20px; position: relative;
+}
+.result-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.result-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); }
+.result-actions { display: flex; gap: 8px; }
+.action-btn { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--surface); color: var(--muted); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+.action-btn:hover { background: var(--surface2); color: var(--text); }
+.result-text { font-size: 14px; line-height: 1.8; color: var(--text); }
+.hashtag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.ht { padding: 5px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; background: rgba(124,92,252,0.12); color: var(--violet); border: 1px solid rgba(124,92,252,0.25); }
+.generate-main-btn {
+  width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  background: linear-gradient(135deg, var(--teal), var(--violet)); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,229,195,0.2);
+  position: relative; overflow: hidden;
+}
+.generate-main-btn::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 2.5s infinite;
+}
+@keyframes shimmer { to { left: 100%; } }
+.generate-main-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,195,0.35); }
+
+/* ─── PRICING ─── */
+.pricing-section { padding: 100px 0; position: relative; z-index: 1; }
+.pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 860px; margin: 0 auto; }
+.pricing-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+  padding: 40px; position: relative; overflow: hidden; transition: all 0.35s;
+}
+.pricing-card.featured {
+  background: linear-gradient(135deg, rgba(0,229,195,0.08) 0%, rgba(124,92,252,0.08) 100%);
+  border-color: rgba(0,229,195,0.3);
+  box-shadow: var(--glow-teal);
+}
+.pricing-card:hover { transform: translateY(-5px); }
+.popular-badge {
+  position: absolute; top: 20px; right: 20px;
+  background: linear-gradient(135deg, var(--teal), var(--violet)); color: #fff;
+  font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.plan-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
+.plan-price { margin-bottom: 8px; }
+.price-num { font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800; line-height: 1; }
+.price-num sup { font-size: 24px; vertical-align: top; margin-top: 10px; display: inline-block; }
+.price-period { font-size: 15px; color: var(--muted); margin-left: 4px; }
+.plan-desc { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+.plan-features { margin-bottom: 32px; }
+.plan-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text); padding: 8px 0; border-bottom: 1px solid var(--border); }
+.plan-features li:last-child { border-bottom: none; }
+.check { color: var(--teal); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.cross { color: var(--muted2); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.plan-features li.disabled { color: var(--muted2); }
+.plan-btn {
+  width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  transition: all 0.3s; text-align: center; display: block;
+}
+.plan-btn-primary { background: linear-gradient(135deg, var(--teal), var(--violet)); color: #fff; }
+.plan-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.plan-btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--text); }
+.plan-btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-section { padding: 100px 0; position: relative; z-index: 1; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 28px; transition: all 0.3s;
+}
+.testimonial-card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+.testimonial-text { font-size: 14px; line-height: 1.8; color: var(--muted); font-style: italic; margin-bottom: 20px; font-weight: 300; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;
+}
+.author-name { font-size: 14px; font-weight: 600; }
+.author-role { font-size: 12px; color: var(--muted2); }
+
+/* ─── FAQ ─── */
+.faq-section { padding: 100px 0; position: relative; z-index: 1; }
+.faq-list { max-width: 760px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--border); overflow: hidden;
+  transition: all 0.3s;
+}
+.faq-question {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 0; cursor: pointer; font-size: 16px; font-weight: 600;
+  transition: color 0.2s; user-select: none;
+}
+.faq-question:hover { color: var(--teal); }
+.faq-chevron {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: all 0.3s; flex-shrink: 0;
+}
+.faq-item.open .faq-chevron { transform: rotate(180deg); background: rgba(0,229,195,0.1); color: var(--teal); }
+.faq-answer {
+  font-size: 14px; color: var(--muted); line-height: 1.8; font-weight: 300;
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-answer { max-height: 300px; padding-bottom: 20px; }
+
+/* ─── CTA ─── */
+.cta-section { padding: 100px 0; position: relative; z-index: 1; }
+.cta-box {
+  background: linear-gradient(135deg, rgba(0,229,195,0.08) 0%, rgba(124,92,252,0.12) 50%, rgba(255,95,160,0.06) 100%);
+  border: 1px solid rgba(124,92,252,0.3); border-radius: 32px; padding: 80px 60px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,195,0.1), transparent 70%);
+  pointer-events: none;
+}
+.cta-box h2 { font-size: clamp(28px, 3.5vw, 48px); font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
+.cta-box p { font-size: 17px; color: var(--muted); margin-bottom: 40px; font-weight: 300; max-width: 500px; margin-left: auto; margin-right: auto; margin-bottom: 40px; }
+.cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.cta-note { font-size: 13px; color: var(--muted2); margin-top: 18px; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border); padding: 60px 0 40px;
+  position: relative; z-index: 1;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 16px 0 20px; font-weight: 300; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+  transition: all 0.2s; cursor: pointer;
+}
+.social-btn:hover { border-color: var(--teal); color: var(--teal); background: rgba(0,229,195,0.08); }
+.footer-col h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin-bottom: 18px; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 14px; color: var(--muted); transition: color 0.2s; font-weight: 300; }
+.footer-col ul li a:hover { color: var(--teal); }
+.footer-bottom { padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copyright { font-size: 13px; color: var(--muted2); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: var(--muted2); transition: color 0.2s; }
+.footer-links a:hover { color: var(--muted); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(7,8,15,0.85); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 24px;
+  padding: 44px 40px; width: 100%; max-width: 440px;
+  transform: translateY(20px) scale(0.97); transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+.modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--bg2);
+  border: 1px solid var(--border); color: var(--muted); font-size: 16px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--surface2); color: var(--text); }
+.modal-box { position: relative; }
+.modal-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+.modal-tabs { display: flex; background: var(--bg2); border-radius: 12px; padding: 4px; margin-bottom: 28px; }
+.modal-tab { flex: 1; text-align: center; padding: 9px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s; color: var(--muted); }
+.modal-tab.active { background: var(--surface); color: var(--text); }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; display: block; }
+.form-input {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border2); color: var(--text);
+  border-radius: 10px; padding: 12px 16px; font-size: 14px; font-family: inherit;
+  transition: border-color 0.2s;
+}
+.form-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,229,195,0.08); }
+.form-input::placeholder { color: var(--muted2); }
+.form-submit {
+  width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  background: linear-gradient(135deg, var(--teal), var(--violet)); color: #fff; margin-top: 8px;
+  transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+.modal-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.modal-divider::before, .modal-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.modal-divider span { font-size: 12px; color: var(--muted2); }
+.social-login { display: flex; gap: 10px; }
+.social-login-btn {
+  flex: 1; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  background: var(--bg2); border: 1px solid var(--border2); color: var(--text);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  transition: all 0.2s; cursor: pointer;
+}
+.social-login-btn:hover { border-color: var(--teal); }
+.modal-switch { text-align: center; margin-top: 18px; font-size: 14px; color: var(--muted); }
+.modal-switch a { color: var(--teal); cursor: pointer; }
+
+/* ─── STATS BAR ─── */
+.stats-section { padding: 80px 0; position: relative; z-index: 1; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border); border-radius: var(--radius); overflow: hidden; }
+.stat-item { background: var(--surface); padding: 36px 28px; text-align: center; transition: background 0.3s; }
+.stat-item:hover { background: var(--surface2); }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; margin-bottom: 6px; }
+.stat-label { font-size: 13px; color: var(--muted); font-weight: 300; }
+
+/* ─── DASHBOARD VIEW ─── */
+#dashboard-view { display: none; }
+.dash-layout {
+  display: grid; grid-template-columns: 260px 1fr; min-height: 100vh;
+  background: var(--bg); position: relative; z-index: 2;
+}
+.dash-sidebar {
+  background: var(--bg2); border-right: 1px solid var(--border);
+  padding: 24px 16px; position: fixed; top: 0; left: 0; bottom: 0; width: 260px;
+  overflow-y: auto; z-index: 50;
+}
+.dash-main { margin-left: 260px; padding: 32px; min-height: 100vh; }
+.dash-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.dash-topbar h1 { font-size: 24px; font-weight: 800; }
+.user-chip { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border2); border-radius: 100px; padding: 6px 16px 6px 6px; cursor: pointer; transition: all 0.2s; }
+.user-chip:hover { border-color: var(--teal); }
+.user-av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--violet)); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.user-name { font-size: 13px; font-weight: 600; }
+.dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+.dash-stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.dash-stat-icon { font-size: 22px; margin-bottom: 10px; }
+.dash-stat-value { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+.dash-stat-label { font-size: 13px; color: var(--muted); }
+.dash-tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.dash-tool-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; cursor: pointer; transition: all 0.3s;
+}
+.dash-tool-card:hover { border-color: rgba(0,229,195,0.3); transform: translateY(-2px); box-shadow: var(--glow-teal); }
+.dash-tool-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.dash-tool-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.dash-tool-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.back-to-landing { position: fixed; bottom: 24px; right: 24px; z-index: 100; }
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-card-wide { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .demo-body { grid-template-columns: 200px 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-actions .btn-ghost { display: none; }
+  .hamburger { display: flex; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .features-grid { grid-template-columns: 1fr; }
+  .feature-card-wide { grid-column: span 1; }
+  .feature-card-wide .feature-inner { flex-direction: column; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .demo-body { grid-template-columns: 1fr; }
+  .demo-sidebar { display: none; }
+  .cta-box { padding: 48px 24px; }
+  .dash-layout { grid-template-columns: 1fr; }
+  .dash-sidebar { display: none; }
+  .dash-main { margin-left: 0; }
+  .dash-grid { grid-template-columns: 1fr 1fr; }
+  .dash-tools-grid { grid-template-columns: 1fr; }
+  .tool-tabs { gap: 6px; }
+  .tool-tab { font-size: 12px; padding: 7px 12px; }
+}
+
+/* ─── NOTIFICATION TOAST ─── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--surface); border: 1px solid rgba(0,229,195,0.3); border-radius: 12px;
+  padding: 14px 24px; font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow); z-index: 9999; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast-icon { font-size: 18px; }
+
+/* ─── LOADING SPINNER ─── */
+.spinner {
+  width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin 0.7s linear infinite; display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading .spinner { display: inline-block; }
+.loading .btn-text { display: none; }
+
+/* ─── MOBILE NAV ─── */
+.mobile-nav {
+  position: fixed; top: 70px; left: 0; right: 0; z-index: 99;
+  background: rgba(13,15,28,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border); padding: 16px 24px;
+  display: flex; flex-direction: column; gap: 4px;
+  transform: translateY(-100%); opacity: 0; transition: all 0.3s; pointer-events: none;
+}
+.mobile-nav.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+.mobile-nav a { padding: 12px 0; font-size: 15px; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--border); transition: color 0.2s; }
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<!-- BG Effects -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span class="toast-icon">✨</span><span id="toast-msg">Copied to clipboard!</span></div>
+
+<!-- ══════════════ LANDING PAGE ══════════════ -->
+<div id="landing-view">
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">✦</div>
+      <span>ContentGenius <span class="gradient-text">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-login" onclick="openModal('login')">Log in</a>
+      <button class="btn-primary btn-sm" onclick="openModal('signup')">Get Started Free</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#features" onclick="toggleMobileNav()">Features</a>
+  <a href="#how" onclick="toggleMobileNav()">How It Works</a>
+  <a href="#pricing" onclick="toggleMobileNav()">Pricing</a>
+  <a href="#testimonials" onclick="toggleMobileNav()">Testimonials</a>
+  <a href="#faq" onclick="toggleMobileNav()">FAQ</a>
+  <a href="#" onclick="openModal('login'); toggleMobileNav()">Log in</a>
+  <a href="#" onclick="openModal('signup'); toggleMobileNav()">Sign up Free</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag reveal">
+          <span class="badge"><span class="badge-dot"></span>AI-Powered Content Creation</span>
+        </div>
+        <h1 class="reveal">Create Content That <span class="gradient-text">Converts</span> — In Seconds</h1>
+        <p class="hero-sub reveal">Generate scroll-stopping captions, viral hashtags, and compelling scripts for Instagram, TikTok, YouTube, and your blog. Powered by cutting-edge AI.</p>
+        <div class="hero-actions reveal">
+          <button class="btn-primary" onclick="openModal('signup')">
+            <span>✦</span> Generate Content with AI
+          </button>
+          <button class="btn-ghost" onclick="scrollToDemo()">▶ Watch Demo</button>
+        </div>
+        <div class="hero-trust reveal">
+          <p class="hero-trust-text">Trusted by 50,000+ creators and marketers</p>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="hero-avatars">
+              <div class="av av-1">J</div>
+              <div class="av av-2">S</div>
+              <div class="av av-3">M</div>
+              <div class="av av-4">A</div>
+              <div class="av av-5">R</div>
+            </div>
+            <div class="trust-info">
+              <div class="trust-stars">★★★★★</div>
+              <div class="trust-count">4.9/5 from 2,400+ reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div style="position:relative;padding:30px;">
+          <div class="floating-card floating-card-1">
+            <div class="fc-label">Generated Today</div>
+            <div class="fc-value teal">2.4M+</div>
+            <div class="fc-sub">captions & scripts ✨</div>
+          </div>
+          <div class="hero-card">
+            <div class="card-header">
+              <div class="card-icon">✦</div>
+              <div>
+                <div class="card-title">ContentGenius AI</div>
+                <div class="card-sub">Caption Generator</div>
+              </div>
+            </div>
+            <div class="platform-pills">
+              <span class="pill active" id="hp-ig" onclick="switchHeroPlatform('ig')">📸 Instagram</span>
+              <span class="pill inactive" id="hp-tt" onclick="switchHeroPlatform('tt')">🎵 TikTok</span>
+              <span class="pill inactive" id="hp-yt" onclick="switchHeroPlatform('yt')">▶️ YouTube</span>
+            </div>
+            <div class="typing-area" id="hero-typing">
+              <span id="hero-typed-text"></span><span class="typing-cursor"></span>
+            </div>
+            <div class="output-area">
+              <div class="output-label">✨ Generated Caption</div>
+              <div id="hero-output-text">POV: You finally found the skincare routine that actually works 🌿✨ 3 months later and my skin has never been clearer. Swipe to see the full routine that changed everything → Link in bio!</div>
+            </div>
+            <button class="gen-btn" onclick="heroGenerate()">
+              <span>⚡</span> Regenerate
+            </button>
+          </div>
+          <div class="floating-card floating-card-2">
+            <div class="fc-label">Time Saved</div>
+            <div class="fc-value violet">94%</div>
+            <div class="fc-sub">vs manual writing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos-bar">
+  <div class="container">
+    <p class="logos-label">Creators from the world's top brands use ContentGenius</p>
+    <div class="logos-scroll">
+      <span class="brand-logo">Shopify</span>
+      <span class="brand-logo">HubSpot</span>
+      <span class="brand-logo">Canva</span>
+      <span class="brand-logo">Later</span>
+      <span class="brand-logo">Buffer</span>
+      <span class="brand-logo">Hootsuite</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <div class="stat-num gradient-text">50K+</div>
+        <div class="stat-label">Active Creators</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num gradient-text">2.4M+</div>
+        <div class="stat-label">Pieces Generated</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num gradient-text">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num gradient-text">4.9★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><span class="badge">⚡ Powerful Features</span></div>
+      <h2 class="section-title">Everything You Need to <span class="gradient-text">Dominate</span> Social Media</h2>
+      <p class="section-sub">Six AI-powered tools that replace hours of creative work with seconds of intelligent generation.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap fi-teal">📸</div>
+        <h3>Instagram Caption Generator</h3>
+        <p>Create engaging, on-brand captions with perfect tone, emojis, and call-to-actions that drive real engagement and follower growth.</p>
+        <span class="feature-tag ft-teal">↑ 3x Engagement</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap fi-pink">🎵</div>
+        <h3>TikTok Caption Writer</h3>
+        <p>Hook viewers in the first 3 seconds with trend-aware captions optimized for TikTok's algorithm and discovery features.</p>
+        <span class="feature-tag ft-pink">↑ 5x Reach</span>
+      </div>
+      <div class="feature-card feature-card-wide reveal">
+        <div class="feature-inner">
+          <div class="feature-text">
+            <div class="feature-icon-wrap fi-violet">🎬</div>
+            <h3>Short Video Script Generator</h3>
+            <p>Generate full scripts for Reels, TikToks, and YouTube Shorts complete with hooks, body, CTA, and trending sound suggestions. Never stare at a blank page again.</p>
+            <span class="feature-tag ft-violet">Scripts in 10 seconds</span>
+          </div>
+          <div class="feature-preview">
+            <div style="font-size:11px;color:var(--teal);font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">Sample Script Output</div>
+            <div style="margin-bottom:8px;"><span style="color:var(--violet);font-weight:600;font-size:11px;">HOOK (0–3s)</span><br><span style="font-size:13px;color:var(--text);">"Stop doing this one thing that's killing your engagement..."</span></div>
+            <div style="margin-bottom:8px;"><span style="color:var(--teal);font-weight:600;font-size:11px;">BODY (3–15s)</span><br><span style="font-size:13px;color:var(--text);">"Most creators post daily but never check their analytics..."</span></div>
+            <div><span style="color:var(--gold);font-weight:600;font-size:11px;">CTA (15–20s)</span><br><span style="font-size:13px;color:var(--text);">"Follow for more creator tips every day 🚀"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap fi-gold">🏷️</div>
+        <h3>AI Hashtag Generator</h3>
+        <p>Get 30 perfectly-researched hashtags across niche, medium, and broad categories to maximize your content's reach on every platform.</p>
+        <span class="feature-tag ft-gold">30 tags per post</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap fi-teal">▶️</div>
+        <h3>YouTube Title Optimizer</h3>
+        <p>Generate click-worthy YouTube titles with proven formulas that boost CTR and get your content recommended by the algorithm.</p>
+        <span class="feature-tag ft-teal">↑ 2x Click Rate</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap fi-violet">✍️</div>
+        <h3>Blog Title & Ideas Generator</h3>
+        <p>Never run out of blog ideas. Generate SEO-optimized titles, full outlines, and content briefs that rank on Google from day one.</p>
+        <span class="feature-tag ft-violet">SEO Optimized</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><span class="badge">🚀 Simple Process</span></div>
+      <h2 class="section-title">From Idea to <span class="gradient-text">Viral Content</span> in 3 Steps</h2>
+      <p class="section-sub">ContentGenius AI makes professional-grade content creation accessible to anyone, with zero creative experience needed.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">🎯</div>
+        <h3>Describe Your Content</h3>
+        <p>Tell us your topic, niche, tone, and target platform in a few words. Our AI understands context deeply.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <div class="step-icon">⚡</div>
+        <h3>AI Generates Instantly</h3>
+        <p>Our GPT-4 powered engine creates multiple variations of captions, scripts, or hashtags in under 3 seconds.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <h3>Copy, Post & Go Viral</h3>
+        <p>Copy your favorite result, paste directly into your platform, and watch your content reach thousands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO / LIVE APP -->
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><span class="badge">🎮 Live Demo</span></div>
+      <h2 class="section-title">Try the <span class="gradient-text">Dashboard</span> Right Now</h2>
+      <p class="section-sub">No signup needed. Test our AI tools and see the magic happen live.</p>
+    </div>
+    <div class="demo-wrapper reveal">
+      <div class="demo-top">
+        <div class="demo-dots">
+          <div class="demo-dot dot-r"></div>
+          <div class="demo-dot dot-y"></div>
+          <div class="demo-dot dot-g"></div>
+        </div>
+        <div class="demo-url">app.contentgenius.ai/dashboard</div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-sidebar">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">✦</div>
+            <div class="sidebar-logo-text">ContentGenius</div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-label">Generate</div>
+            <div class="sidebar-item active"><span class="si-icon">✍️</span> Caption Generator</div>
+            <div class="sidebar-item"><span class="si-icon">🏷️</span> Hashtag Generator</div>
+            <div class="sidebar-item"><span class="si-icon">🎬</span> Video Scripts</div>
+            <div class="sidebar-item"><span class="si-icon">📝</span> Blog Ideas</div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-label">Account</div>
+            <div class="sidebar-item"><span class="si-icon">⚡</span> Upgrade <span class="sidebar-badge">PRO</span></div>
+            <div class="sidebar-item"><span class="si-icon">⚙️</span> Settings</div>
+          </div>
+        </div>
+        <div class="demo-main">
+          <div class="demo-header">
+            <h2>Caption Generator</h2>
+            <div style="font-size:12px;color:var(--muted);background:var(--surface);padding:6px 14px;border-radius:100px;border:1px solid var(--border);">Free Plan: <span style="color:var(--teal);font-weight:700;">3 / 5</span> uses today</div>
+          </div>
+          <div class="tool-tabs">
+            <button class="tool-tab active" onclick="switchTab(this,'caption')">📸 Instagram</button>
+            <button class="tool-tab" onclick="switchTab(this,'tiktok')">🎵 TikTok</button>
+            <button class="tool-tab" onclick="switchTab(this,'youtube')">▶️ YouTube</button>
+            <button class="tool-tab" onclick="switchTab(this,'hashtag')">🏷️ Hashtags</button>
+            <button class="tool-tab" onclick="switchTab(this,'script')">🎬 Script</button>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Topic / Niche</label>
+            <input class="input-field" id="demo-topic" placeholder="e.g. Morning workout routine, sustainable fashion, travel tips..." type="text" value="Morning skincare routine for glowing skin">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Tone</label>
+            <div class="platform-select">
+              <button class="ps-btn active" onclick="selectTone(this)">Inspirational</button>
+              <button class="ps-btn" onclick="selectTone(this)">Funny</button>
+              <button class="ps-btn" onclick="selectTone(this)">Educational</button>
+              <button class="ps-btn" onclick="selectTone(this)">Casual</button>
+            </div>
+          </div>
+          <button class="generate-main-btn" id="demo-gen-btn" onclick="demoGenerate()">
+            <span class="spinner" id="demo-spinner"></span>
+            <span class="btn-text">✦ Generate with AI</span>
+          </button>
+          <div class="result-card" id="demo-result" style="display:none">
+            <div class="result-header">
+              <span class="result-label">✨ AI Result</span>
+              <div class="result-actions">
+                <button class="action-btn" onclick="copyResult()">📋 Copy</button>
+                <button class="action-btn" onclick="demoGenerate()">🔄 Retry</button>
+              </div>
+            </div>
+            <div class="result-text" id="demo-result-text"></div>
+            <div class="hashtag-row" id="demo-hashtags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><span class="badge">💎 Pricing</span></div>
+      <h2 class="section-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+      <p class="section-sub">Start free. Upgrade when you're ready to go unlimited. No hidden fees, no contracts.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="plan-name">Free Forever</div>
+        <div class="plan-price">
+          <span class="price-num">$0</span>
+        </div>
+        <p class="plan-desc">Perfect for individuals just getting started with AI content creation.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 5 AI generations per day</li>
+          <li><span class="check">✓</span> Instagram & TikTok captions</li>
+          <li><span class="check">✓</span> Basic hashtag generator</li>
+          <li><span class="check">✓</span> 3 platforms supported</li>
+          <li class="disabled"><span class="cross">✕</span> Unlimited generations</li>
+          <li class="disabled"><span class="cross">✕</span> Video script generator</li>
+          <li class="disabled"><span class="cross">✕</span> Blog title generator</li>
+          <li class="disabled"><span class="cross">✕</span> Priority AI speed</li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-ghost" onclick="openModal('signup')">Start for Free</a>
+      </div>
+      <div class="pricing-card featured reveal" style="transition-delay:0.15s">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">Pro Plan</div>
+        <div class="plan-price">
+          <span class="price-num gradient-text"><sup>$</sup>9</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <p class="plan-desc">For serious creators and marketers who need unlimited AI power.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> <strong>Unlimited</strong> AI generations</li>
+          <li><span class="check">✓</span> All 6 AI tools included</li>
+          <li><span class="check">✓</span> Advanced hashtag research (30 tags)</li>
+          <li><span class="check">✓</span> Full video script generator</li>
+          <li><span class="check">✓</span> Blog title & outline creator</li>
+          <li><span class="check">✓</span> Priority AI processing speed</li>
+          <li><span class="check">✓</span> Export to CSV / PDF</li>
+          <li><span class="check">✓</span> Priority email support</li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-primary" onclick="openModal('signup')">Start 7-Day Free Trial →</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:14px;color:var(--muted2);margin-top:28px;">✓ Cancel anytime &nbsp;&nbsp; ✓ No credit card required for free trial &nbsp;&nbsp; ✓ Instant access</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><span class="badge">💬 Testimonials</span></div>
+      <h2 class="section-title">Creators <span class="gradient-text">Love</span> ContentGenius</h2>
+      <p class="section-sub">Join 50,000+ creators who've transformed their content strategy with AI.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I used to spend 2 hours a week just writing captions. Now it takes 5 minutes. My engagement went up 340% in the first month alone. This tool is insane."</p>
+        <div class="testimonial-author">
+          <div class="author-av av-1">J</div>
+          <div><div class="author-name">Jessica Park</div><div class="author-role">Lifestyle Creator · 280K followers</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The TikTok script generator is a game changer. I went from 10K to 180K followers in 3 months just by using better hooks. My manager thinks I hired a ghostwriter!"</p>
+        <div class="testimonial-author">
+          <div class="author-av av-2">M</div>
+          <div><div class="author-name">Marcus Johnson</div><div class="author-role">Fitness TikToker · 180K followers</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.2s">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"As a marketing agency, we manage 30+ client accounts. ContentGenius AI cut our content creation time by 80%. Worth every penny of the Pro plan, hands down."</p>
+        <div class="testimonial-author">
+          <div class="author-av av-3">S</div>
+          <div><div class="author-name">Sarah Chen</div><div class="author-role">Digital Marketing Agency Owner</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The hashtag generator alone is worth the $9/month. My posts are now reaching completely new audiences I never had access to before. Incredible ROI."</p>
+        <div class="testimonial-author">
+          <div class="author-av av-4">A</div>
+          <div><div class="author-name">Alex Rodriguez</div><div class="author-role">Food Blogger & YouTuber</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.2s">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I was skeptical about AI tools but ContentGenius actually sounds like me. It learns my brand voice and generates captions I'd actually post. 10/10, no notes."</p>
+        <div class="testimonial-author">
+          <div class="author-av av-5">R</div>
+          <div><div class="author-name">Rachel Kim</div><div class="author-role">Beauty Creator · 95K followers</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.3s">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Best investment I've made for my business this year. The blog idea generator helped me publish 4x more content and my organic traffic doubled in 6 weeks."</p>
+        <div class="testimonial-author">
+          <div class="author-av av-1">D</div>
+          <div><div class="author-name">David Osei</div><div class="author-role">Business Coach & Blogger</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><span class="badge">❓ FAQ</span></div>
+      <h2 class="section-title">Got <span class="gradient-text">Questions?</span></h2>
+      <p class="section-sub">Everything you need to know about ContentGenius AI.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">How does ContentGenius AI work?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">ContentGenius AI uses advanced large language models (powered by GPT-4) fine-tuned specifically for social media content creation. You simply describe your topic, choose a platform and tone, and our AI generates multiple high-quality variations in seconds.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Will the content sound like it was written by a robot?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">Absolutely not. Our AI has been trained on millions of high-performing social media posts across all niches, so it understands natural language, current trends, platform-specific slang, and authentic storytelling. Most users say the output sounds better than what they'd write themselves.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">What platforms does ContentGenius support?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">We currently support Instagram (captions, stories, Reels), TikTok, YouTube (titles, descriptions, Shorts scripts), Twitter/X, LinkedIn, and blog content (titles, outlines, ideas). We're actively adding more platforms every month.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">What's the difference between Free and Pro?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">The Free plan gives you 5 AI generations per day — perfect for casual creators. The Pro plan ($9/month) gives you unlimited generations, access to all 6 AI tools including video scripts and blog ideas, priority processing speed, and the ability to export your content as CSV or PDF.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Can I cancel my Pro subscription anytime?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">Yes, absolutely. You can cancel your Pro subscription at any time directly from your dashboard settings. There are no long-term contracts or cancellation fees. You'll retain Pro access until the end of your billing period.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Is there a free trial for the Pro plan?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">Yes! We offer a 7-day free trial of the Pro plan, no credit card required. You get full access to all Pro features during the trial period so you can experience the full power of unlimited AI content generation before committing.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Do you offer refunds?<div class="faq-chevron">▾</div></div>
+        <div class="faq-answer">We offer a 30-day money-back guarantee on all Pro plan subscriptions. If you're not completely satisfied, just reach out to our support team and we'll process a full refund — no questions asked.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="section-tag" style="margin-bottom:20px;"><span class="badge">🚀 Get Started</span></div>
+      <h2>Ready to <span class="gradient-text">10x Your Content</span>?</h2>
+      <p>Join 50,000+ creators using ContentGenius AI to save time and grow faster. Start free — no credit card required.</p>
+      <div class="cta-actions">
+        <button class="btn-primary" style="font-size:16px;padding:16px 40px;" onclick="openModal('signup')">
+          <span>✦</span> Generate Content with AI
+        </button>
+        <button class="btn-ghost" onclick="openModal('login')">Log in to my account</button>
+      </div>
+      <p class="cta-note">✓ Free forever plan available &nbsp;&nbsp; ✓ No credit card required &nbsp;&nbsp; ✓ Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:0">
+          <div class="logo-icon">✦</div>
+          <span>ContentGenius <span class="gradient-text">AI</span></span>
+        </div>
+        <p>The AI-powered content creation platform that helps creators and marketers generate viral captions, scripts, and ideas in seconds.</p>
+        <div class="footer-socials">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">▶</div>
+          <div class="social-btn">📸</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Caption Generator</a></li>
+          <li><a href="#">Hashtag Generator</a></li>
+          <li><a href="#">Video Scripts</a></li>
+          <li><a href="#">Blog Ideas</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Affiliates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Status Page</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2025 ContentGenius AI. All rights reserved. Made with ✦ for creators worldwide.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /landing-view -->
+
+<!-- ══════════════ AUTH MODAL ══════════════ -->
+<div class="modal-overlay" id="modal" onclick="handleModalClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Welcome to <span class="gradient-text">ContentGenius</span></div>
+    <p class="modal-sub">Create viral content with AI in seconds.</p>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="tab-login" onclick="switchModalTab('login')">Log In</div>
+      <div class="modal-tab" id="tab-signup" onclick="switchModalTab('signup')">Sign Up</div>
+    </div>
+    <div class="social-login">
+      <button class="social-login-btn" onclick="handleSocialLogin('Google')">🔵 Google</button>
+      <button class="social-login-btn" onclick="handleSocialLogin('GitHub')">⬛ GitHub</button>
+    </div>
+    <div class="modal-divider"><span>or continue with email</span></div>
+    <div id="signup-name-field" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" placeholder="Your full name" id="form-name" type="text">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" placeholder="you@example.com" id="form-email" type="email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" placeholder="••••••••" id="form-password" type="password">
+    </div>
+    <button class="form-submit" id="modal-submit-btn" onclick="handleAuth()">
+      <span class="spinner" id="auth-spinner"></span>
+      <span class="btn-text" id="modal-btn-text">Log In</span>
+    </button>
+    <div class="modal-switch" id="modal-switch-text">
+      Don't have an account? <a onclick="switchModalTab('signup')">Sign up free →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div id="dashboard-view">
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <div class="dash-sidebar">
+      <div class="sidebar-logo" style="margin-bottom:32px;">
+        <div class="sidebar-logo-icon" style="width:32px;height:32px;font-size:16px;">✦</div>
+        <div class="sidebar-logo-text" style="font-size:15px;">ContentGenius</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tools</div>
+        <div class="sidebar-item active" onclick="switchDashTool('caption')"><span class="si-icon">📸</span> Caption Generator</div>
+        <div class="sidebar-item" onclick="switchDashTool('hashtag')"><span class="si-icon">🏷️</span> Hashtag Generator</div>
+        <div class="sidebar-item" onclick="switchDashTool('script')"><span class="si-icon">🎬</span> Video Scripts</div>
+        <div class="sidebar-item" onclick="switchDashTool('blog')"><span class="si-icon">✍️</span> Blog Ideas</div>
+        <div class="sidebar-item" onclick="switchDashTool('youtube')"><span class="si-icon">▶️</span> YouTube Titles</div>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto;padding-top:24px;">
+        <div class="sidebar-item" onclick="upgradePlan()"><span class="si-icon">⚡</span> Upgrade to Pro <span class="sidebar-badge">$9</span></div>
+        <div class="sidebar-item" onclick="backToLanding()"><span class="si-icon">←</span> Back to Site</div>
+      </div>
+    </div>
+    <!-- Main -->
+    <div class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1>Good morning ✨</h1>
+          <p style="font-size:14px;color:var(--muted);margin-top:4px;">Let's create something amazing today.</p>
+        </div>
+        <div class="user-chip" onclick="backToLanding()">
+          <div class="user-av">J</div>
+          <span class="user-name">Jane Creator</span>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="dash-grid">
+        <div class="dash-stat">
+          <div class="dash-stat-icon">⚡</div>
+          <div class="dash-stat-value gradient-text">3</div>
+          <div class="dash-stat-label">Generations left today</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-icon">📊</div>
+          <div class="dash-stat-value gradient-text">47</div>
+          <div class="dash-stat-label">Total this month</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-icon">🔥</div>
+          <div class="dash-stat-value gradient-text">7</div>
+          <div class="dash-stat-label">Day streak</div>
+        </div>
+      </div>
+      <!-- Tool Area -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;" id="dash-tool-area">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;" id="dash-tool-title">📸 Instagram Caption Generator</h3>
+        <div class="input-group">
+          <label class="input-label">What's your content about?</label>
+          <textarea class="input-field" id="dash-topic" rows="3" placeholder="Describe your content, product, or topic...">Morning skincare routine for glowing skin</textarea>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Platform</label>
+          <div class="platform-select">
+            <button class="ps-btn active" onclick="selectTone(this)">Instagram</button>
+            <button class="ps-btn" onclick="selectTone(this)">TikTok</button>
+            <button class="ps-btn" onclick="selectTone(this)">YouTube</button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Tone</label>
+          <div class="platform-select">
+            <button class="ps-btn active" onclick="selectTone(this)">Inspirational</button>
+            <button class="ps-btn" onclick="selectTone(this)">Funny</button>
+            <button class="ps-btn" onclick="selectTone(this)">Educational</button>
+          </div>
+        </div>
+        <button class="generate-main-btn" id="dash-gen-btn" onclick="dashGenerate()">
+          <span class="spinner" id="dash-spinner"></span>
+          <span class="btn-text">✦ Generate with AI</span>
+        </button>
+        <div class="result-card" id="dash-result" style="display:none;margin-top:20px;">
+          <div class="result-header">
+            <span class="result-label">✨ AI Result</span>
+            <div class="result-actions">
+              <button class="action-btn" onclick="copyDashResult()">📋 Copy</button>
+              <button class="action-btn" onclick="dashGenerate()">🔄 Retry</button>
+            </div>
+          </div>
+          <div class="result-text" id="dash-result-text"></div>
+          <div class="hashtag-row" id="dash-hashtags"></div>
+        </div>
+      </div>
+      <!-- Quick Tools -->
+      <div style="margin-top:24px;">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;color:var(--muted);">Quick Access</h3>
+        <div class="dash-tools-grid">
+          <div class="dash-tool-card" onclick="switchDashTool('hashtag')">
+            <span class="dash-tool-icon">🏷️</span>
+            <div class="dash-tool-name">Hashtag Generator</div>
+            <div class="dash-tool-desc">Generate 30 targeted hashtags to maximize your post's reach across Instagram and TikTok.</div>
+          </div>
+          <div class="dash-tool-card" onclick="switchDashTool('script')">
+            <span class="dash-tool-icon">🎬</span>
+            <div class="dash-tool-name">Video Script Generator</div>
+            <div class="dash-tool-desc">Full scripts with hooks, body, and CTAs for Reels, TikTok, and YouTube Shorts.</div>
+          </div>
+          <div class="dash-tool-card" onclick="upgradePlan()">
+            <span class="dash-tool-icon">⚡</span>
+            <div class="dash-tool-name">Upgrade to Pro</div>
+            <div class="dash-tool-desc">Get unlimited generations + all tools for just $9/month. 7-day free trial included.</div>
+          </div>
+          <div class="dash-tool-card" onclick="switchDashTool('blog')">
+            <span class="dash-tool-icon">✍️</span>
+            <div class="dash-tool-name">Blog Idea Generator</div>
+            <div class="dash-tool-desc">SEO-optimized blog titles and full content outlines that rank on Google from day one.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+// ─── DATA ───
+const captions = {
+  caption: [
+    "POV: You found the skincare routine that actually changed everything 🌿✨ 3 months of consistency and my skin is *glowing*. Full routine below — save this for your morning ritual 💛 Drop a 🌿 if you want the full product breakdown!",
+    "Your skin is literally begging you to try this morning routine 😭✨ I ignored it for YEARS and now I'm kicking myself. The secret? Consistency + these 4 simple steps. Link in bio for the full guide 🔗",
+    "5 AM club member here 🌅 And no, I'm not here to tell you to wake up early — I'm here to tell you what I do for the first 10 minutes that changed my SKIN. Comment 'glow' and I'll DM you the routine ✨"
+  ],
+  tiktok: [
+    "POV: You finally stopped using drugstore moisturizer 😭 #skincare #glowup #morningroutine #skintok #fyp The results after 30 days will genuinely SHOCK you. More details in comments ⬇️",
+    "The skincare routine dermatologists don't want you to know 👀 (just kidding but fr this works) Drop a '✨' for part 2 #skincareroutine #glowingskin #beautytips #fyp",
+    "I tried a new morning routine for 21 days straight. Here's what nobody tells you 🧴✨ #morningskincare #skincaretiktok #grwm #fyp #glow"
+  ],
+  youtube: [
+    "My Exact Morning Skincare Routine for GLOWING Skin (I Tried This for 90 Days!)",
+    "The $30 Skincare Routine That Cleared My Skin in 30 Days | Morning Routine 2025",
+    "Dermatologist-Approved Morning Skincare Routine | 5 Steps to Glass Skin at Home"
+  ],
+  hashtag: [],
+  script: [
+    "🎬 VIDEO SCRIPT\n\n[HOOK — 0-3s]\n\"Stop wasting money on expensive skincare. Here's the 4-step routine that actually works.\"\n\n[BODY — 3-25s]\n\"Step one: gentle cleanser — never skip this. Step two: vitamin C serum while your skin is still damp. Step three: hyaluronic acid to lock in moisture. Step four: SPF 50 — your future self will thank you.\"\n\n[CTA — 25-30s]\n\"Follow for daily skincare tips and comment your skin type below 👇\""
+  ]
+};
+
+const hashtags = ['#skincareroutine', '#glowingskin', '#morningroutine', '#skincareobsessed', '#skincarecommunity', '#glowup', '#selfcare', '#skincaretips', '#beautyroutine', '#clearskin', '#skingoals', '#niacinamide', '#hyaluronicacid', '#spfeveryday', '#serumoftheday', '#kbeauty', '#dewyglam', '#skincarejunkie', '#morningvibes', '#selfcaresunday'];
+
+const heroOutputs = {
+  ig: ["POV: You finally found the skincare routine that actually works 🌿✨ 3 months later and my skin has never been clearer. Swipe to see the full routine that changed everything → Link in bio!",
+       "That feeling when your morning routine is *chef's kiss* ✨ 5 simple steps to glow-up skin — saving this post means you're already one step closer 🌸"],
+  tt: ["The skincare routine that cleared my skin in 30 days 😭✨ fr fr no filter. Drop a 🌿 if you want the full breakdown #skincare #glowup #fyp",
+       "POV: You stopped overthinking your routine 👏 4 steps. That's it. That's the whole video. #skincaretok #grwm #fyp"],
+  yt: ["I Tried the K-Beauty Morning Routine for 90 Days — Here's What Happened",
+       "The EXACT Skincare Routine That Cleared My Acne (Full Dermatologist Guide)"]
+};
+
+let currentPlatform = 'ig';
+let heroTypingInterval;
+const typedPhrases = [
+  "Morning skincare routine for glowing skin...",
+  "Sustainable fashion haul from thrift shops...",
+  "My productivity morning routine as a founder..."
+];
+let phraseIndex = 0;
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ─── HERO TYPING ANIMATION ───
+function startHeroTyping() {
+  const el = document.getElementById('hero-typed-text');
+  const phrase = typedPhrases[phraseIndex % typedPhrases.length];
+  let i = 0;
+  el.textContent = '';
+  clearInterval(heroTypingInterval);
+  heroTypingInterval = setInterval(() => {
+    if (i < phrase.length) { el.textContent += phrase[i++]; }
+    else {
+      clearInterval(heroTypingInterval);
+      setTimeout(() => {
+        phraseIndex++;
+        startHeroTyping();
+      }, 2500);
+    }
+  }, 55);
+}
+startHeroTyping();
+
+// ─── HERO PLATFORM SWITCH ───
+function switchHeroPlatform(p) {
+  currentPlatform = p;
+  ['ig','tt','yt'].forEach(id => {
+    document.getElementById('hp-'+id).className = 'pill ' + (id === p ? 'active' : 'inactive');
+  });
+  const outputs = heroOutputs[p];
+  document.getElementById('hero-output-text').textContent = outputs[Math.floor(Math.random() * outputs.length)];
+}
+
+function heroGenerate() {
+  const outputs = heroOutputs[currentPlatform];
+  document.getElementById('hero-output-text').textContent = outputs[Math.floor(Math.random() * outputs.length)];
+  showToast('✨ New caption generated!');
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── MOBILE NAV ───
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+
+// ─── MODAL ───
+function openModal(type) {
+  document.getElementById('modal').classList.add('open');
+  switchModalTab(type || 'login');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleModalClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+function switchModalTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+  document.getElementById('signup-name-field').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('modal-btn-text').textContent = isLogin ? 'Log In' : 'Create Free Account';
+  document.getElementById('modal-switch-text').innerHTML = isLogin
+    ? "Don't have an account? <a onclick=\"switchModalTab('signup')\">Sign up free →</a>"
+    : "Already have an account? <a onclick=\"switchModalTab('login')\">Log in →</a>";
+}
+
+function handleSocialLogin(provider) {
+  showToast('🔵 Connecting to ' + provider + '...');
+  setTimeout(() => {
+    closeModal();
+    showDashboard();
+  }, 1200);
+}
+
+function handleAuth() {
+  const btn = document.getElementById('dash-gen-btn') || document.getElementById('demo-gen-btn');
+  const submitBtn = document.getElementById('modal-submit-btn');
+  const spinner = document.getElementById('auth-spinner');
+  submitBtn.classList.add('loading');
+  setTimeout(() => {
+    submitBtn.classList.remove('loading');
+    closeModal();
+    showDashboard();
+    showToast('🎉 Welcome to ContentGenius AI!');
+  }, 1500);
+}
+
+// ─── DASHBOARD ───
+function showDashboard() {
+  document.getElementById('landing-view').style.display = 'none';
+  document.getElementById('dashboard-view').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function backToLanding() {
+  document.getElementById('landing-view').style.display = 'block';
+  document.getElementById('dashboard-view').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+const toolTitles = {
+  caption: '📸 Caption Generator',
+  hashtag: '🏷️ Hashtag Generator',
+  script: '🎬 Video Script Generator',
+  blog: '✍️ Blog Title & Ideas Generator',
+  youtube: '▶️ YouTube Title Optimizer'
+};
+function switchDashTool(tool) {
+  document.getElementById('dash-tool-title').textContent = toolTitles[tool] || '📸 Caption Generator';
+  document.getElementById('dash-result').style.display = 'none';
+  document.querySelectorAll('.dash-sidebar .sidebar-item').forEach((item, i) => {
+    item.classList.remove('active');
+  });
+  showToast('✦ Switched to ' + (toolTitles[tool] || 'Caption Generator'));
+}
+function upgradePlan() { showToast('⚡ Upgrading to Pro — redirecting to checkout!'); }
+
+// ─── DEMO GENERATE ───
+let currentTab = 'caption';
+function switchTab(el, tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('demo-result').style.display = 'none';
+}
+function selectTone(el) {
+  el.parentElement.querySelectorAll('.ps-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function getRandomItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function demoGenerate() {
+  const btn = document.getElementById('demo-gen-btn');
+  const spinner = document.getElementById('demo-spinner');
+  btn.classList.add('loading');
+  const resultEl = document.getElementById('demo-result');
+  resultEl.style.display = 'none';
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    const topic = document.getElementById('demo-topic').value || 'your topic';
+    let text = '', tags = [];
+    if (currentTab === 'hashtag') {
+      text = 'Here are 20 power hashtags for your content:';
+      tags = hashtags.sort(() => Math.random()-0.5).slice(0, 20);
+    } else if (currentTab === 'script') {
+      text = getRandomItem(captions.script);
+    } else {
+      const pool = captions[currentTab] || captions.caption;
+      text = getRandomItem(pool);
+      tags = hashtags.sort(() => Math.random()-0.5).slice(0, 10);
+    }
+    document.getElementById('demo-result-text').textContent = text;
+    const ht = document.getElementById('demo-hashtags');
+    ht.innerHTML = tags.map(t => `<span class="ht">${t}</span>`).join('');
+    resultEl.style.display = 'block';
+    showToast('✨ Content generated successfully!');
+  }, 1800);
+}
+
+function dashGenerate() {
+  const btn = document.getElementById('dash-gen-btn');
+  const spinner = document.getElementById('dash-spinner');
+  btn.classList.add('loading');
+  const resultEl = document.getElementById('dash-result');
+  resultEl.style.display = 'none';
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    const pool = captions.caption;
+    const text = getRandomItem(pool);
+    const tags = hashtags.sort(() => Math.random()-0.5).slice(0, 15);
+    document.getElementById('dash-result-text').textContent = text;
+    document.getElementById('dash-hashtags').innerHTML = tags.map(t => `<span class="ht">${t}</span>`).join('');
+    resultEl.style.display = 'block';
+    showToast('✨ Content generated successfully!');
+  }, 1600);
+}
+
+function copyResult() {
+  const text = document.getElementById('demo-result-text').textContent;
+  navigator.clipboard.writeText(text).catch(() => {});
+  showToast('📋 Copied to clipboard!');
+}
+function copyDashResult() {
+  const text = document.getElementById('dash-result-text').textContent;
+  navigator.clipboard.writeText(text).catch(() => {});
+  showToast('📋 Copied to clipboard!');
+}
+
+// ─── FAQ ───
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ─── SCROLL TO DEMO ───
+function scrollToDemo() {
+  document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── KEYBOARD ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
